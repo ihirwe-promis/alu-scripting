@@ -12,7 +12,10 @@ def number_of_subscribers(subreddit):
         response = requests.get(
             url,
             headers={
-                "User-Agent": "alu-scripting:reddit-api:v1.0 (by /u/alu-scripting)"
+                "User-Agent": (
+                    "alu-scripting:reddit-api:v1.0 "
+                    "(by /u/alu-scripting)"
+                )
             },
             allow_redirects=False,
             timeout=10,
