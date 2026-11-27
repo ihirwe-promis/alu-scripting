@@ -29,6 +29,11 @@ def count_words(subreddit, word_list):
             if token in counts:
                 counts[token] += multipliers[token]
 
-    for word, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):
+    sorted_counts = sorted(
+        counts.items(), key=lambda item: (-item[1], item[0])
+    )
+    for word, count in sorted_counts:
         if count:
+            print("{}: {}".format(word, count))
+
             print("{}: {}".format(word, count))
