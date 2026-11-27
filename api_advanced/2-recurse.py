@@ -12,11 +12,18 @@ def recurse(subreddit, hot_list=None, after=None):
     params = {"limit": 100}
     if after:
         params["after"] = after
-    url = "https://www.reddit.com/r/{}/hot.json?{}".format(subreddit, urlencode(params))
+    url = "https://www.reddit.com/r/{}/hot.json?{}".format(
+        subreddit, urlencode(params)
+    )
     try:
         response = requests.get(
             url,
-            headers={"User-Agent": "alu-scripting:reddit-api:v1.0 (by /u/alu-scripting)"},
+            headers={
+                "User-Agent": (
+                    "alu-scripting:reddit-api:v1.0 "
+                    "(by /u/alu-scripting)"
+                )
+            },
             allow_redirects=False,
             timeout=10,
         )
@@ -31,4 +38,6 @@ def recurse(subreddit, hot_list=None, after=None):
     next_after = data.get("after")
     if next_after:
         return recurse(subreddit, hot_list, next_after)
+    return hot_list
+
     return hot_list
